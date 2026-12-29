@@ -185,6 +185,17 @@ label {
         transform: translateY(-1px);
     }
 }
+/* Phones: the service choices sit two to a row (ServiceSlide grid), so the step fits a
+   390x664 screen with its arrows under it. 768px and up is unchanged. */
+@media (max-width: 767px) {
+    .serviceOption {
+        min-width: 0;
+        padding: 12px;
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+    }
+}
+
 .serviceOption.selected {
     border-color: var(--lt-rust);
     background-color: var(--lt-charcoal-600);

@@ -35,7 +35,7 @@ const ServiceSlide = ({ logo, image, onBack, onSubmit }) => {
         </h1>
         <p className='text-lg mb-8 bodyColor'>Pick the service that fits your project.</p>
 
-        <div className='flex flex-col gap-3 max-w-md mb-6'>
+        <div className='grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-3 max-w-md mb-6'>
           {services.map((svc) => (
             <button
               key={svc.value}
