@@ -33,7 +33,7 @@ const ContactSlide = ({ logo, image, onBack, onSubmit, isSubmitting }) => {
     };
 
     return (
-        <div className='flex flex-col-reverse md:grid md:grid-cols-2 bgColor h-screen overflow-y-auto relative'>
+        <div className='flex flex-col md:grid md:grid-cols-2 bgColor h-screen overflow-y-auto relative'>
             <div className='flex flex-col justify-center px-6 sm:px-12 py-6 md:pt-28 relative'>
                 <div className='mb-8 fixed top-10 left-10 hidden md:block'>
                     <img src={logo} alt='Local Threads' className='ltLogo object-contain' />
@@ -77,7 +77,7 @@ const ContactSlide = ({ logo, image, onBack, onSubmit, isSubmitting }) => {
                 <img
                     src={image}
                     alt='Local Threads embroidery'
-                    className='w-full h-full object-cover'
+                    className='hidden md:block w-full h-full object-cover'
                 />
                 <NavBtns onBack={onBack} onNext={handleSubmit} currentStep={5} />
             </div>

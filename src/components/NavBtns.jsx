@@ -1,6 +1,8 @@
+// Phones: in the flow under the step (the photo is hidden there), so the frame sized to the step
+// never puts the arrows over the fields. 768px and up keeps the fixed corner placement.
 const NavBtns = ({ onBack, onNext, showBack = true, currentStep = 0, totalSteps = 6 }) => {
     return (
-        <div className='fixed bottom-6 right-6 flex items-center gap-4 z-10'>
+        <div className='flex items-center justify-end gap-4 z-10 px-6 pb-6 md:fixed md:bottom-6 md:right-6 md:p-0'>
             <div className='flex gap-2 mr-2'>
                 {Array.from({ length: totalSteps }).map((_, i) => (
                     <div
