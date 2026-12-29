@@ -8,7 +8,7 @@
 // - step:   the step's eyebrow as a slug ('free-quote', 'service-type' ...), no
 //           personal data. It changes when the visitor moves to another step.
 // - top:    where the step's question (its first line) starts inside the frame. On
-//           phones the photo sits above it; on the two-column layout the logo zone.
+//           the two-column layout the logo zone sits above it (phones hide the photo).
 // The two LT ad landing pages already listen for this event (their OBG-LP-PUNCHUP
 // script reads `height` below 861px wide and ignores the rest), and the theme's
 // OBG LT quote-fit block sizes every quote frame on every page from it.
@@ -80,11 +80,14 @@ function measure() {
             // Stacked, photo on top: text column plus each photo box at its full size (the
             // intro photo is capped at 100vh, i.e. the frame, so its box alone would echo the
             // frame). The question block starts below the photos.
+            // Since 2026-12-29 the photo is hidden on phones and its box (the arrows row) sits
+            // under the text, so only a box above the text pushes the question down.
+            const textTop = text.getBoundingClientRect().top;
             height = text.getBoundingClientRect().height;
             for (const c of photos) {
                 const ph = Math.max(c.getBoundingClientRect().height, photoHeight(c));
                 height += ph;
-                top += ph;
+                if (c.getBoundingClientRect().top < textTop) top += ph;
             }
             top = Math.round(top);
         } else {

@@ -82,11 +82,13 @@
     cursor: pointer;
 }
 
-.btnColor:hover {
-    background-color: var(--lt-rust-light);
-    border-color: var(--lt-rust-light);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(184, 90, 54, 0.35);
+@media (hover: hover) {
+    .btnColor:hover {
+        background-color: var(--lt-rust-light);
+        border-color: var(--lt-rust-light);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(184, 90, 54, 0.35);
+    }
 }
 
 .btnSecondary {
@@ -103,9 +105,11 @@
     cursor: pointer;
 }
 
-.btnSecondary:hover {
-    border-color: var(--lt-cream);
-    background-color: var(--lt-charcoal-700);
+@media (hover: hover) {
+    .btnSecondary:hover {
+        border-color: var(--lt-cream);
+        background-color: var(--lt-charcoal-700);
+    }
 }
 
 input, textarea, select {
@@ -174,11 +178,24 @@ label {
     transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     cursor: pointer;
 }
-.serviceOption:hover {
-    border-color: var(--lt-rust-light);
-    background-color: var(--lt-charcoal-600);
-    transform: translateY(-1px);
+@media (hover: hover) {
+    .serviceOption:hover {
+        border-color: var(--lt-rust-light);
+        background-color: var(--lt-charcoal-600);
+        transform: translateY(-1px);
+    }
 }
+/* Phones: the service choices sit two to a row (ServiceSlide grid), so the step fits a
+   390x664 screen with its arrows under it. 768px and up is unchanged. */
+@media (max-width: 767px) {
+    .serviceOption {
+        min-width: 0;
+        padding: 12px;
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+    }
+}
+
 .serviceOption.selected {
     border-color: var(--lt-rust);
     background-color: var(--lt-charcoal-600);
